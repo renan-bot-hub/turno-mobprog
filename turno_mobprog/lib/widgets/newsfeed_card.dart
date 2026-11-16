@@ -10,9 +10,9 @@ class NewsFeedCard extends StatelessWidget {
   final bool hasImage;
   final String date;
 
-  // Enhancement 1: asset path of the post image (e.g. assets/images/post_image.jpg)
+  // picture ng post
   final String? imagePath;
-  // Enhancement 2: asset path of the profile image (e.g. assets/images/avatar.png)
+  // profile picture
   final String? avatarPath;
 
   const NewsFeedCard({
@@ -26,8 +26,6 @@ class NewsFeedCard extends StatelessWidget {
     this.avatarPath,
   });
 
-  // Enhancement 1: image area. Shows the Image widget when the post has an
-  // image, and a Placeholder if no path is given or the image can't be loaded.
   Widget _buildImage() {
     final path = imagePath;
     if (path == null || path.isEmpty) return const Placeholder();
@@ -39,9 +37,8 @@ class NewsFeedCard extends StatelessWidget {
     );
   }
 
-  // Enhancement 2: avatar for the user profile image
-  Widget _buildAvatar(double radius) {
-    final path = avatarPath;
+  // avatar
+  Widget _buildAvatar(double radius, String? path) {
     final defaultIcon = Icon(Icons.person, size: radius * 1.2, color: Colors.black);
     return CircleAvatar(
       radius: radius,
@@ -72,7 +69,7 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                _buildAvatar(ScreenUtil().setSp(16)),
+                _buildAvatar(ScreenUtil().setSp(16), avatarPath),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),
@@ -144,7 +141,6 @@ class NewsFeedCard extends StatelessWidget {
             ),
             const Divider(),
 
-            // Enhancement 3: widget-based Like / Comment / Share buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
@@ -186,7 +182,7 @@ class NewsFeedCard extends StatelessWidget {
             // Comment box
             Row(
               children: [
-                _buildAvatar(ScreenUtil().setSp(12)),
+                _buildAvatar(ScreenUtil().setSp(12), FB_USER_AVATAR),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),
@@ -238,7 +234,6 @@ class NewsFeedCard extends StatelessWidget {
   }
 }
 
-// Enhancement 3: reusable button widget used for Like, Comment and Share
 class ActionButton extends StatelessWidget {
   final IconData icon;
   final String label;
