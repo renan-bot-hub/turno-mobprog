@@ -4,19 +4,15 @@ A new Flutter project.
 
 ## Lab Activity 0: Discussion
 
-The main challenge in setting up Flutter was configuring the PATH environment variable. Until the Flutter SDK's `bin` folder was added to PATH and the terminal was restarted, commands like `flutter doctor` and `flutter run` were not recognized.
-
-Running `flutter doctor` also showed missing Android SDK components and unaccepted licenses. I resolved these by installing the missing components through the Android SDK Manager and running `flutter doctor --android-licenses`. Launching the emulator and getting the device detected through ADB also required checking that virtualization was enabled and that USB debugging was turned on.
-
-The output of `flutter doctor` was the most useful troubleshooting tool because it listed exactly what was missing. The official Flutter documentation confirmed the correct steps. Fixing these issues helped me understand how the Flutter SDK, Android SDK, Java, and the emulator work together.
-
-In future projects, I will check the PATH setup early, run `flutter doctor` right after installation, accept the Android licenses first, and keep notes of my setup steps for each machine.
+The main challenge was adding the Flutter SDK `bin` folder to PATH, since `flutter doctor` was not recognized until I added it and restarted the terminal. `flutter doctor` also showed missing Android SDK components and licenses, which I fixed through the SDK Manager and `flutter doctor --android-licenses`. This helped me understand how Flutter, the Android SDK, and the emulator work together.
 
 ## Lab Activity 1: Discussion
 
-I integrated the image into `newsfeed_card.dart` by adding an optional `imagePath` parameter and a `_buildImage()` method that returns an `Image.asset` widget. The card uses the `hasImage` flag to decide whether to show it: `hasImage == true ? _buildImage() : SizedBox(height: 1)`.
+I added an optional `imagePath` and a `_buildImage()` method to `newsfeed_card.dart` that returns an `Image.asset` widget. The card uses the `hasImage` flag to show or hide the image, and it falls back to a `Placeholder` if the path is missing. The profile avatar works the same way, with a default person icon.
 
-This makes the card dynamic. A post with `hasImage: false` shows no image area and takes almost no space, while a post with `hasImage: true` displays the image. If the image path is missing or the file cannot be loaded, `_buildImage()` falls back to a `Placeholder` widget, so the app does not crash. The same approach is used for the profile avatar, which shows a `CircleAvatar` with the profile image or a default person icon.
+## Lab Activity 2: Discussion
+
+I stored the posts and notifications in lists and displayed them with `ListView.builder` and `ListView.separated`, so I only edit one list to add or change an item. Each post has its own likes, comments, date, and `hasImage` value, the AppBar title changes with the selected tab, and the app name and colors are in `constants.dart`. I also made the Like button count using a `StatefulWidget` and `setState()`.
 
 ## Getting Started
 

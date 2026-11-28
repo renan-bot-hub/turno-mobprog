@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'constants.dart';
 import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
 
-void main() => runApp(const TurnoFacebook());
+void main() => runApp(const TurnoApp());
 
-class TurnoFacebook extends StatelessWidget {
-  const TurnoFacebook({super.key});
+class TurnoApp extends StatelessWidget {
+  const TurnoApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,11 @@ class TurnoFacebook extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
+          title: APP_NAME,
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: FB_PRIMARY),
+            scaffoldBackgroundColor: FB_TEXT_COLOR_WHITE,
+          ),
           initialRoute: '/home',
           routes: {
             '/newsfeed': (context) => const NewsFeedScreen(),

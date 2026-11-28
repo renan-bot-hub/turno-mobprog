@@ -3,10 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class NewsFeedCard extends StatefulWidget {
   final String userName;
   final String postContent;
   final int numOfLikes;
+  final int numOfComments;
   final bool hasImage;
   final String date;
 
@@ -20,14 +21,36 @@ class NewsFeedCard extends StatelessWidget {
     required this.userName,
     required this.postContent,
     this.numOfLikes = 0,
+    this.numOfComments = 0,
     this.hasImage = false,
     required this.date,
     this.imagePath,
     this.avatarPath,
   });
 
+  @override
+  State<NewsFeedCard> createState() => _NewsFeedCardState();
+}
+
+class _NewsFeedCardState extends State<NewsFeedCard>
+    with AutomaticKeepAliveClientMixin {
+  late int _likes = widget.numOfLikes;
+  bool _isLiked = false;
+
+  // keeps the like count when the card is scrolled off screen
+  @override
+  bool get wantKeepAlive => true;
+
+  // first tap adds 1 like, tapping again removes it
+  void _toggleLike() {
+    setState(() {
+      _isLiked = !_isLiked;
+      _likes += _isLiked ? 1 : -1;
+    });
+  }
+
   Widget _buildImage() {
-    final path = imagePath;
+    final path = widget.imagePath;
     if (path == null || path.isEmpty) return const Placeholder();
     return Image.asset(
       path,
@@ -59,6 +82,7 @@ class NewsFeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
@@ -69,7 +93,7 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                _buildAvatar(ScreenUtil().setSp(16), avatarPath),
+                _buildAvatar(ScreenUtil().setSp(16), widget.avatarPath),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),
@@ -77,7 +101,7 @@ class NewsFeedCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      text: userName,
+                      text: widget.userName,
                       fontSize: ScreenUtil().setSp(15),
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
@@ -87,7 +111,7 @@ class NewsFeedCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         CustomText(
-                          text: date,
+                          text: widget.date,
                           fontSize: ScreenUtil().setSp(12),
                           color: Colors.grey,
                         ),
@@ -111,12 +135,12 @@ class NewsFeedCard extends StatelessWidget {
             SizedBox(height: ScreenUtil().setHeight(5)),
             // Post Content
             CustomText(
-              text: postContent,
+              text: widget.postContent,
               fontSize: ScreenUtil().setSp(12),
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            hasImage == true
+            widget.hasImage == true
                 ? _buildImage()
                 : SizedBox(
                     height: ScreenUtil().setHeight(1),
@@ -133,7 +157,13 @@ class NewsFeedCard extends StatelessWidget {
                 ),
                 SizedBox(width: ScreenUtil().setWidth(5)),
                 CustomText(
-                  text: numOfLikes.toString(),
+                  text: _likes.toString(),
+                  fontSize: ScreenUtil().setSp(12),
+                  color: Colors.grey,
+                ),
+                const Spacer(),
+                CustomText(
+                  text: '${widget.numOfComments} comments',
                   fontSize: ScreenUtil().setSp(12),
                   color: Colors.grey,
                 ),
@@ -145,11 +175,10 @@ class NewsFeedCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 ActionButton(
-                  icon: Icons.thumb_up_alt_outlined,
+                  icon: _isLiked ? Icons.thumb_up : Icons.thumb_up_alt_outlined,
                   label: 'Like',
-                  onPressed: () {
-                    print('Liked');
-                  },
+                  color: _isLiked ? FB_PRIMARY : null,
+                  onPressed: _toggleLike,
                 ),
                 ActionButton(
                   icon: Icons.chat_bubble_outline,
@@ -238,12 +267,14 @@ class ActionButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback onPressed;
+  final Color? color; // null -> default grey
 
   const ActionButton({
     super.key,
     required this.icon,
     required this.label,
     required this.onPressed,
+    this.color,
   });
 
   @override
@@ -252,12 +283,12 @@ class ActionButton extends StatelessWidget {
       onPressed: onPressed,
       icon: Icon(
         icon,
-        color: Colors.grey[700],
+        color: color ?? Colors.grey[700],
       ),
       label: CustomText(
         text: label,
         fontSize: ScreenUtil().setSp(12),
-        color: Colors.grey[700]!,
+        color: color ?? Colors.grey[700]!,
         fontWeight: FontWeight.w600,
       ),
     );
